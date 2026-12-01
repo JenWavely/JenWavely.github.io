@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JenWavely | Climate &amp; Land Data Science</title>
+<style>
+  :root{
+    --navy:#0f2c4c;
+    --teal:#1f8a8c;
+    --sand:#f6f3ec;
+    --sun:#e8a13a;
+    --ink:#1b2430;
+    --muted:#5c6773;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--sand);
+    line-height:1.6;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px;}
+
+  /* Nav */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(246,243,236,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(15,44,76,0.08);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1100px;margin:0 auto;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.25rem;color:var(--navy);text-decoration:none;}
+  .logo-mark{width:34px;height:34px;border-radius:50%;overflow:hidden;flex:none;display:block;}
+  .logo-mark img{width:100%;height:100%;object-fit:cover;display:block;}
+  nav.links{display:flex;gap:28px;font-size:0.95rem;}
+  nav.links a{text-decoration:none;color:var(--muted);font-weight:500;}
+  nav.links a:hover{color:var(--navy);}
+
+  /* Hero */
+  .hero{
+    padding:88px 0 64px;
+    background:
+      radial-gradient(1000px 500px at 85% -10%, rgba(31,138,140,0.18), transparent 60%),
+      radial-gradient(800px 400px at -10% 10%, rgba(232,161,58,0.15), transparent 60%);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center;}
+  .eyebrow{
+    display:inline-block;font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--teal);font-weight:700;margin-bottom:14px;
+  }
+  h1{font-size:2.6rem;line-height:1.15;margin:0 0 18px;color:var(--navy);}
+  .hero p.lede{font-size:1.12rem;color:var(--muted);max-width:46ch;margin:0 0 28px;}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;padding:13px 26px;border-radius:8px;font-weight:600;font-size:0.95rem;
+    text-decoration:none;transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{background:var(--navy);color:#fff;}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(15,44,76,0.25);}
+  .btn-ghost{border:1.5px solid rgba(15,44,76,0.25);color:var(--navy);}
+  .btn-ghost:hover{background:rgba(15,44,76,0.06);}
+
+  .hero-card{
+    background:#fff;border-radius:16px;padding:24px;box-shadow:0 20px 40px rgba(15,44,76,0.10);
+    border:1px solid rgba(15,44,76,0.06);
+  }
+  .hero-card h3{margin:0 0 4px;font-size:0.95rem;color:var(--muted);font-weight:600;}
+  .hero-card .big-stat{font-size:1.5rem;font-weight:800;color:var(--navy);margin:2px 0 14px;white-space:nowrap;}
+  .mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;}
+  .mini-stats div{background:var(--sand);border-radius:10px;padding:12px 14px;}
+  .mini-stats .num{font-weight:800;color:var(--teal);font-size:1.3rem;display:block;}
+  .mini-stats .lbl{font-size:0.78rem;color:var(--muted);}
+
+  section{padding:72px 0;}
+  .section-head{max-width:640px;margin:0 auto 42px;text-align:center;}
+  .section-head h2{font-size:1.9rem;color:var(--navy);margin:0 0 12px;}
+  .section-head p{color:var(--muted);margin:0;}
+
+  /* Services */
+  .services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .service-card{
+    background:#fff;border-radius:14px;padding:26px 22px;border:1px solid rgba(15,44,76,0.07);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .service-card:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(15,44,76,0.1);}
+  .service-icon{
+    width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    background:rgba(31,138,140,0.12);margin-bottom:16px;
+  }
+  .service-card h3{font-size:1.05rem;margin:0 0 8px;color:var(--navy);}
+  .service-card p{font-size:0.9rem;color:var(--muted);margin:0;}
+
+  /* Viz section */
+  .viz-panel{background:#fff;border-radius:16px;padding:28px;border:1px solid rgba(15,44,76,0.07);box-shadow:0 10px 24px rgba(15,44,76,0.06);}
+  .viz-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .viz-note{font-size:0.78rem;color:var(--muted);margin-top:10px;font-style:italic;}
+  .chart-title{font-weight:700;color:var(--navy);margin-bottom:6px;font-size:0.98rem;}
+
+  /* Gallery / Selected Work */
+  .gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+  .gallery-wide{grid-column:1 / -1;}
+  .gallery-card{
+    background:#fff;border-radius:16px;overflow:hidden;border:1px solid rgba(15,44,76,0.08);
+    box-shadow:0 10px 24px rgba(15,44,76,0.06);
+  }
+  .gallery-media{width:100%;display:block;background:#0f2c4c;max-height:420px;object-fit:contain;}
+  .gallery-wide .gallery-media{max-height:460px;}
+  .gallery-split{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(15,44,76,0.08);}
+  .gallery-split .gallery-media{max-height:340px;background:#fff;}
+  .gallery-caption{padding:18px 22px 22px;}
+  .gallery-caption h3{margin:0 0 6px;font-size:1.02rem;color:var(--navy);}
+  .gallery-caption p{margin:0;font-size:0.88rem;color:var(--muted);}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:start;}
+  .avatar{
+    width:100%;aspect-ratio:1;border-radius:18px;
+    object-fit:cover;display:block;
+    box-shadow:0 12px 26px rgba(15,44,76,0.18);
+  }
+  .about-copy h3{color:var(--navy);margin-top:0;}
+  .credential-list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px;}
+  .credential-list li{
+    padding-left:26px;position:relative;color:var(--muted);font-size:0.95rem;
+  }
+  .credential-list li::before{
+    content:"";position:absolute;left:0;top:7px;width:9px;height:9px;border-radius:50%;background:var(--sun);
+  }
+
+  /* Approach steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .step{background:#fff;border-radius:14px;padding:24px;border:1px solid rgba(15,44,76,0.07);}
+  .step .step-num{font-size:0.8rem;font-weight:800;color:var(--sun);letter-spacing:0.05em;}
+  .step h3{margin:10px 0 8px;color:var(--navy);font-size:1.05rem;}
+  .step p{color:var(--muted);font-size:0.9rem;margin:0;}
+
+  /* Contact */
+  .contact-panel{
+    background:var(--navy);border-radius:20px;padding:48px;color:#fff;text-align:center;
+  }
+  .contact-panel h2{margin:0 0 12px;font-size:1.8rem;}
+  .contact-panel p{color:rgba(255,255,255,0.75);max-width:52ch;margin:0 auto 26px;}
+  .contact-panel .btn-primary{background:var(--sun);color:var(--navy);}
+
+  footer{padding:32px 0;text-align:center;color:var(--muted);font-size:0.85rem;}
+  footer .disclaimer{max-width:640px;margin:10px auto 0;font-size:0.76rem;color:#9aa4ad;}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .viz-grid{grid-template-columns:1fr;}
+    .gallery-grid{grid-template-columns:1fr;}
+    .gallery-split{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr;}
+    nav.links{display:none;}
+    h1{font-size:2.1rem;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo">
+      <span class="logo-mark">
+        <img src="assets/logo_mark.png" alt="JenWavely logo mark" width="34" height="34">
+      </span>
+      JenWavely
+    </a>
+    <nav class="links">
+      <a href="#services">Services</a>
+      <a href="#work">Selected Work</a>
+      <a href="#about">Founder</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Climate &amp; Land Data Science Studio</span>
+      <h1>Turning environmental data into decisions that hold up.</h1>
+      <p class="lede">JenWavely helps government agencies, agrifood businesses and land managers translate satellite, climate and carbon data into clear, defensible tools for policy and planning &mdash; built on a decade of applied research in remote sensing and carbon science.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contact">Start a conversation</a>
+        <a class="btn btn-ghost" href="#services">See what we do</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Applied focus areas</h3>
+      <div class="big-stat">Carbon &middot; Climate &middot; Modelling</div>
+      <div class="mini-stats">
+        <div><span class="num">10+ yrs</span><span class="lbl">applied research &amp; delivery</span></div>
+        <div><span class="num">17</span><span class="lbl">peer-reviewed publications</span></div>
+        <div><span class="num">HPC</span><span class="lbl">state-scale modelling experience</span></div>
+        <div><span class="num">R &middot; Python</span><span class="lbl">decision-support tooling</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What we do</h2>
+      <p>Independent advisory and applied data science across the carbon, climate and land-systems space.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <img src="assets/icons/noun-carbon-sequestration-6575470.svg" width="22" height="22" alt="Carbon sequestration icon">
+        </div>
+        <h3>Carbon &amp; LULUCF Advisory</h3>
+        <p>Land-sector carbon accounting, sequestration opportunity assessment and greenhouse gas inventory support, informed by hands-on national model experience.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <img src="assets/icons/noun-remote-sensing-6421068.svg" width="22" height="22" alt="Remote sensing icon">
+        </div>
+        <h3>Remote Sensing &amp; Geospatial Analytics</h3>
+        <p>Satellite time-series analysis, vegetation and land-cover classification, and earth-observation pipelines for agriculture and environmental monitoring.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <img src="assets/icons/noun-data-7727513.svg" width="22" height="22" alt="Data dashboard icon">
+        </div>
+        <h3>Decision-Support Tools</h3>
+        <p>Interactive R Shiny and web-based dashboards that turn complex modelling outputs into tools non-specialists can actually use.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <img src="assets/icons/noun-climate-change-7687188.svg" width="22" height="22" alt="Climate change icon">
+        </div>
+        <h3>Climate Risk &amp; Scenario Analysis</h3>
+        <p>Translating climate projections and extreme-event data into scenario planning for agriculture, land management and infrastructure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work" style="background:#fff;">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Selected Work</h2>
+      <p>A sample of applied climate and remote-sensing analyses, drawn from regional/state-level datasets. All figures show general or aggregated patterns only &mdash; no confidential, proprietary or individually identifiable data is shown.</p>
+    </div>
+    <div class="gallery-grid">
+
+      <div class="gallery-card gallery-wide">
+        <video class="gallery-media" autoplay loop muted playsinline poster="assets/rainfall_poster.jpg">
+          <source src="assets/rainfall_anim.webm" type="video/webm">
+          <source src="assets/rainfall_anim.mp4" type="video/mp4">
+        </video>
+        <div class="gallery-caption">
+          <h3>60+ years of wheatbelt rainfall, animated</h3>
+          <p>Monthly rainfall for every year from 1960&ndash;2023 across the WA wheatbelt, animated against the long-term baseline to show how each season compared historically.</p>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <video class="gallery-media" autoplay loop muted playsinline poster="assets/temp_anim_poster.jpg">
+          <source src="assets/temp_anim.mp4" type="video/mp4">
+        </video>
+        <div class="gallery-caption">
+          <h3>Temperature anomalies, radial view</h3>
+          <p>A radial chart tracking monthly mean-temperature anomalies against a pre-industrial baseline, animated year by year from 1950 to present, to make seasonal warming patterns intuitive at a glance.</p>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <img class="gallery-media" src="assets/future_temp_projection.jpg" alt="Chart of historical and projected seasonal mean temperature for the Avon Wheatbelt to 2104">
+        <div class="gallery-caption">
+          <h3>Future climate projections</h3>
+          <p>A 10-year moving average of seasonal mean temperature from 1900&ndash;2104, blending historical observations with downscaled future climate projections under a high-emissions scenario.</p>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <img class="gallery-media" src="assets/ndvi_rainfall_corr.jpg" alt="Scatter plot correlating vegetation index anomaly with growing-season rainfall deviation">
+        <div class="gallery-caption">
+          <h3>Vegetation response to rainfall</h3>
+          <p>Correlating satellite vegetation-index anomalies with growing-season rainfall deviation &mdash; a typical step in linking remote sensing signals to on-ground conditions.</p>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <img class="gallery-media" src="assets/spei_drought_months.jpg" alt="Small-multiple maps of drought severity (SPEI) by year from 2000 to 2024">
+        <div class="gallery-caption">
+          <h3>25 years of drought severity, mapped</h3>
+          <p>Annual count of drought-affected months (3-month SPEI &le; -1.5) from 2000&ndash;2024, making multi-year drought patterns and recovery periods easy to compare at a glance.</p>
+        </div>
+      </div>
+
+      <div class="gallery-card gallery-wide">
+        <div class="gallery-split">
+          <img class="gallery-media" src="assets/carbon_lulucf_emissions.jpg" alt="Stacked bar chart of land-sector emissions by category, 1990-2050, with net LULUCF trend line">
+          <img class="gallery-media" src="assets/carbon_fullcam_pools.jpg" alt="Chart of modelled forest carbon pools accumulating over time">
+        </div>
+        <div class="gallery-caption">
+          <h3>Land-sector carbon sink modelling</h3>
+          <p>Land-sector emissions by category &mdash; forest land, cropland and grassland, wetlands and settlements (left) &mdash; alongside modelled carbon accumulation across biomass, root and debris pools (right), together used to assess sequestration potential over time.</p>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <img class="gallery-media" src="assets/farm_business_risk.jpg" alt="Chart of farm business risk, percentage change in profit relative to median, across rainfall zones">
+        <div class="gallery-caption">
+          <h3>Farm business climate risk</h3>
+          <p>Distribution of profit impact under climate and combined climate-and-price risk, summarised across rainfall zones &mdash; translating climate model output into a business-relevant risk range.</p>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <video class="gallery-media" autoplay loop muted playsinline poster="assets/ndvi_anim_poster.jpg">
+          <source src="assets/ndvi_anim.mp4" type="video/mp4">
+        </video>
+        <div class="gallery-caption">
+          <h3>Vegetation greenness, month by month</h3>
+          <p>Animated monthly satellite vegetation-index (NDVI) maps across Western Australia, tracking the growing season's progress across the landscape.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Founder</h2>
+      <p>JenWavely is led by Dr Jenny Shen.</p>
+    </div>
+    <div class="about-grid">
+      <img class="avatar" src="assets/avatar.jpg" alt="Dr Jenny Shen">
+      <div class="about-copy">
+        <h3>Dr Jenny Shen &mdash; PhD, Environmental Science</h3>
+        <p>Jenny is an applied environmental and data scientist with over a decade of experience spanning government, academia and industry. Her work bridges satellite remote sensing, climate science and land-sector carbon accounting, with a track record of building tools that help decision-makers act on complex environmental data. She has led state-government carbon science initiatives, supervises postgraduate research as an adjunct academic, and has published widely in international remote sensing and environmental science journals.</p>
+        <ul class="credential-list">
+          <li>PhD, Environmental Science (Applied Remote Sensing) &mdash; University of Technology Sydney</li>
+          <li>Senior research and program leadership experience in government climate science</li>
+          <li>Adjunct academic supervising remote sensing &amp; AI research</li>
+          <li>17 peer-reviewed journal publications in remote sensing and environmental science</li>
+          <li>Member, American Geophysical Union &amp; IEEE Geoscience and Remote Sensing Society</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff;">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How we work</h2>
+      <p>A straightforward path from question to usable tool.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">STEP 01</div>
+        <h3>Understand the question</h3>
+        <p>We start with the decision you need to make &mdash; not the dataset. Scope the problem, data sources and constraints together.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 02</div>
+        <h3>Build &amp; validate</h3>
+        <p>Rigorous, well-documented analysis using transparent methods &mdash; remote sensing, statistical or process-based modelling, or a blend.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 03</div>
+        <h3>Deliver a usable tool</h3>
+        <p>Outputs land as a clear report, dashboard or decision-support app &mdash; built for the people who need to act on it, not just read it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-panel">
+      <h2>Have a project in mind?</h2>
+      <p>Get in touch to talk about carbon accounting, remote sensing, or a decision-support tool for your team.</p>
+      <a class="btn btn-primary" href="mailto:jenny.jianxiushen@gmail.com">jenny.jianxiushen@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>&copy; <span id="year"></span> JenWavely. All rights reserved.</div>
+    <div class="disclaimer">JenWavely is an independent consultancy. Content on this site reflects general professional expertise and publicly available publications only; it does not disclose confidential, proprietary or government information.</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
